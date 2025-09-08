@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI Reports Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto 1fr;
+            gap: 2rem;
+            min-height: calc(100vh - 100px);
+        }
+
+        /* KPI Section */
+        .kpi-section {
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e1e8ed;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .kpi-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .kpi-tab {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .kpi-tab.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #2c3e50;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .kpi-tab:hover:not(.active) {
+            background: #e9ecef;
+            transform: translateY(-1px);
+        }
+
+        .kpi-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .kpi-content.active {
+            display: block;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(116, 185, 255, 0.4);
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e1e8ed;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .dashboard-folder {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-folder:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.4);
+        }
+
+        .dashboard-folder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .dashboard-folder:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+
+        .dashboard-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Report Section */
+        .report-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e1e8ed;
+            overflow: hidden;
+        }
+
+        .report-search {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #a29bfe;
+            box-shadow: 0 0 0 3px rgba(162, 155, 254, 0.1);
+        }
+
+        .report-tree {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .report-folder {
+            margin-bottom: 0.5rem;
+        }
+
+        .folder-header {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .folder-header:hover {
+            background: linear-gradient(135deg, #6c5ce7 0%, #5f3dc4 100%);
+            transform: translateX(5px);
+        }
+
+        .folder-icon {
+            margin-right: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .folder-header.expanded .folder-icon {
+            transform: rotate(90deg);
+        }
+
+        .folder-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .folder-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .folder-content {
+            display: none;
+            margin-left: 1rem;
+            margin-top: 0.5rem;
+            border-left: 2px solid #e1e8ed;
+            padding-left: 1rem;
+        }
+
+        .folder-content.expanded {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .report-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .report-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .report-icon {
+            margin-right: 0.5rem;
+            color: #6c757d;
+        }
+
+        .report-name {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        /* Report Viewer Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 95%;
+            height: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .close {
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            height: calc(100% - 80px);
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        .report-viewer {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .kpi-tabs {
+                flex-wrap: wrap;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .modal-content {
+                width: 98%;
+                height: 95%;
+                margin: 1% auto;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles for accessibility */
+        button:focus,
+        .kpi-tab:focus,
+        .dashboard-folder:focus,
+        .folder-header:focus,
+        .report-item:focus {
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                Power BI Reports
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" aria-label="Home">Home</a></li>
+                    <li><a href="#my-reports" aria-label="My Reports">My Reports</a></li>
+                    <li><a href="#lab" aria-label="Lab">Lab</a></li>
+                    <li><a href="#quality" aria-label="Quality">Quality</a></li>
+                    <li><a href="#admin" aria-label="Admin">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- KPI Section -->
+        <section class="kpi-section" aria-labelledby="kpi-title">
+            <h2 class="section-title" id="kpi-title">
+                <i class="fas fa-tachometer-alt"></i>
+                Key Performance Indicators
+            </h2>
+            
+            <div class="kpi-tabs" role="tablist">
+                <button class="kpi-tab active" data-tab="finance" role="tab" aria-selected="true" aria-controls="finance-content">
+                    <i class="fas fa-dollar-sign"></i> Finance
+                </button>
+                <button class="kpi-tab" data-tab="operations" role="tab" aria-selected="false" aria-controls="operations-content">
+                    <i class="fas fa-cogs"></i> Operations
+                </button>
+                <button class="kpi-tab" data-tab="patient-experience" role="tab" aria-selected="false" aria-controls="patient-experience-content">
+                    <i class="fas fa-user-heart"></i> Patient Experience
+                </button>
+                <button class="kpi-tab" data-tab="quality" role="tab" aria-selected="false" aria-controls="quality-content">
+                    <i class="fas fa-award"></i> Quality
+                </button>
+            </div>
+
+            <div class="kpi-content active" id="finance-content" role="tabpanel" aria-labelledby="finance-tab">
+                <div class="kpi-grid">
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Total Revenue: $2,450,000">
+                        <div class="kpi-value">$2.45M</div>
+                        <div class="kpi-label">Total Revenue</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Patient Count: 52,319">
+                        <div class="kpi-value">52,319</div>
+                        <div class="kpi-label">Patient Count</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Average Length of Stay: 3.2 days">
+                        <div class="kpi-value">3.2</div>
+                        <div class="kpi-label">Avg. Length of Stay</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Readmission Rate: 5.8%">
+                        <div class="kpi-value">5.8%</div>
+                        <div class="kpi-label">Readmission Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-content" id="operations-content" role="tabpanel" aria-labelledby="operations-tab">
+                <div class="kpi-grid">
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Bed Occupancy: 87%">
+                        <div class="kpi-value">87%</div>
+                        <div class="kpi-label">Bed Occupancy</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Emergency Wait Time: 18 minutes">
+                        <div class="kpi-value">18m</div>
+                        <div class="kpi-label">ER Wait Time</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Surgery Utilization: 92%">
+                        <div class="kpi-value">92%</div>
+                        <div class="kpi-label">Surgery Utilization</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Staff Productivity: 94%">
+                        <div class="kpi-value">94%</div>
+                        <div class="kpi-label">Staff Productivity</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-content" id="patient-experience-content" role="tabpanel" aria-labelledby="patient-experience-tab">
+                <div class="kpi-grid">
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Patient Satisfaction: 4.7/5">
+                        <div class="kpi-value">4.7/5</div>
+                        <div class="kpi-label">Patient Satisfaction</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Net Promoter Score: 78">
+                        <div class="kpi-value">78</div>
+                        <div class="kpi-label">Net Promoter Score</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Response Time: 2.1 hours">
+                        <div class="kpi-value">2.1h</div>
+                        <div class="kpi-label">Response Time</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Complaint Resolution: 98%">
+                        <div class="kpi-value">98%</div>
+                        <div class="kpi-label">Complaint Resolution</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-content" id="quality-content" role="tabpanel" aria-labelledby="quality-tab">
+                <div class="kpi-grid">
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Infection Rate: 0.8%">
+                        <div class="kpi-value">0.8%</div>
+                        <div class="kpi-label">Infection Rate</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Mortality Rate: 1.2%">
+                        <div class="kpi-value">1.2%</div>
+                        <div class="kpi-label">Mortality Rate</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Safety Score: 96">
+                        <div class="kpi-value">96</div>
+                        <div class="kpi-label">Safety Score</div>
+                    </div>
+                    <div class="kpi-card" tabindex="0" role="button" aria-label="Quality Rating: 4.8/5">
+                        <div class="kpi-value">4.8/5</div>
+                        <div class="kpi-label">Quality Rating</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section" aria-labelledby="dashboard-title">
+            <h2 class="section-title" id="dashboard-title">
+                <i class="fas fa-th-large"></i>
+                Dashboard Folders
+            </h2>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Finance Dashboard - 12 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="dashboard-label">Finance Dashboard</div>
+                </div>
+                
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Operations Dashboard - 8 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="dashboard-label">Operations</div>
+                </div>
+                
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Patient Care Dashboard - 15 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="dashboard-label">Patient Care</div>
+                </div>
+                
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Quality Metrics Dashboard - 6 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="dashboard-label">Quality Metrics</div>
+                </div>
+                
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="HR Analytics Dashboard - 9 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="dashboard-label">HR Analytics</div>
+                </div>
+                
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Supply Chain Dashboard - 7 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="dashboard-label">Supply Chain</div>
+                </div>
+                
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Clinical Research Dashboard - 11 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="dashboard-label">Clinical Research</div>
+                </div>
+                
+                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Emergency Services Dashboard - 5 reports">
+                    <div class="dashboard-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="dashboard-label">Emergency Services</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Section -->
+        <section class="report-section" aria-labelledby="reports-title">
+            <h2 class="section-title" id="reports-title">
+                <i class="fas fa-folder-open"></i>
+                All Reports
+            </h2>
+            
+            <div class="report-search">
+                <input type="text" class="search-input" placeholder="Search reports..." aria-label="Search reports">
+            </div>
+            
+            <div class="report-tree">
+                <div class="report-folder">
+                    <div class="folder-header" tabindex="0" role="button" aria-expanded="false" aria-controls="accounting-reports">
+                        <i class="fas fa-chevron-right folder-icon"></i>
+                        <span class="folder-name">Accounting</span>
+                        <span class="folder-count">23 files</span>
+                    </div>
+                    <div class="folder-content" id="accounting-reports">
+                        <div class="report-item" tabindex="0" role="button" data-report="monthly-financial-summary">
+                            <i class="fas fa-file-alt report-icon"></i>
+                            <span class="report-name">Monthly Financial Summary</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="budget-variance-analysis">
+                            <i class="fas fa-chart-line report-icon"></i>
+                            <span class="report-name">Budget Variance Analysis</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="accounts-receivable">
+                            <i class="fas fa-money-bill-wave report-icon"></i>
+                            <span class="report-name">Accounts Receivable Report</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-folder">
+                    <div class="folder-header" tabindex="0" role="button" aria-expanded="false" aria-controls="clinical-reports">
+                        <i class="fas fa-chevron-right folder-icon"></i>
+                        <span class="folder-name">Clinical</span>
+                        <span class="folder-count">18 files</span>
+                    </div>
+                    <div class="folder-content" id="clinical-reports">
+                        <div class="report-item" tabindex="0" role="button" data-report="patient-outcomes">
+                            <i class="fas fa-heartbeat report-icon"></i>
+                            <span class="report-name">Patient Outcomes Analysis</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="medication-adherence">
+                            <i class="fas fa-pills report-icon"></i>
+                            <span class="report-name">Medication Adherence Report</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="clinical-pathways">
+                            <i class="fas fa-route report-icon"></i>
+                            <span class="report-name">Clinical Pathways Analysis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-folder">
+                    <div class="folder-header" tabindex="0" role="button" aria-expanded="false" aria-controls="operations-reports">
+                        <i class="fas fa-chevron-right folder-icon"></i>
+                        <span class="folder-name">Operations</span>
+                        <span class="folder-count">31 files</span>
+                    </div>
+                    <div class="folder-content" id="operations-reports">
+                        <div class="report-item" tabindex="0" role="button" data-report="bed-utilization">
+                            <i class="fas fa-bed report-icon"></i>
+                            <span class="report-name">Bed Utilization Report</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="staff-scheduling">
+                            <i class="fas fa-calendar-alt report-icon"></i>
+                            <span class="report-name">Staff Scheduling Analysis</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="equipment-maintenance">
+                            <i class="fas fa-tools report-icon"></i>
+                            <span class="report-name">Equipment Maintenance Log</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-folder">
+                    <div class="folder-header" tabindex="0" role="button" aria-expanded="false" aria-controls="quality-reports">
+                        <i class="fas fa-chevron-right folder-icon"></i>
+                        <span class="folder-name">Quality</span>
+                        <span class="folder-count">14 files</span>
+                    </div>
+                    <div class="folder-content" id="quality-reports">
+                        <div class="report-item" tabindex="0" role="button" data-report="patient-safety">
+                            <i class="fas fa-shield-alt report-icon"></i>
+                            <span class="report-name">Patient Safety Metrics</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="infection-control">
+                            <i class="fas fa-bacteria report-icon"></i>
+                            <span class="report-name">Infection Control Report</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="quality-indicators">
+                            <i class="fas fa-star report-icon"></i>
+                            <span class="report-name">Quality Indicators Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-folder">
+                    <div class="folder-header" tabindex="0" role="button" aria-expanded="false" aria-controls="hr-reports">
+                        <i class="fas fa-chevron-right folder-icon"></i>
+                        <span class="folder-name">Human Resources</span>
+                        <span class="folder-count">12 files</span>
+                    </div>
+                    <div class="folder-content" id="hr-reports">
+                        <div class="report-item" tabindex="0" role="button" data-report="employee-satisfaction">
+                            <i class="fas fa-smile report-icon"></i>
+                            <span class="report-name">Employee Satisfaction Survey</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="turnover-analysis">
+                            <i class="fas fa-exchange-alt report-icon"></i>
+                            <span class="report-name">Turnover Analysis</span>
+                        </div>
+                        <div class="report-item" tabindex="0" role="button" data-report="training-completion">
+                            <i class="fas fa-graduation-cap report-icon"></i>
+                            <span class="report-name">Training Completion Report</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Report Viewer Modal -->
+    <div id="reportModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Report Viewer</h3>
+                <span class="close" aria-label="Close report viewer">&times;</span>
+            </div>
+            <div class="modal-body">
+                <iframe class="report-viewer" id="reportViewer" src="" title="Power BI Report"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // KPI Tab Functionality
+            $('.kpi-tab').on('click', function() {
+                const tabId = $(this).data('tab');
+                
+                // Remove active class from all tabs and content
+                $('.kpi-tab').removeClass('active').attr('aria-selected', 'false');
+                $('.kpi-content').removeClass('active');
+                
+                // Add active class to clicked tab and corresponding content
+                $(this).addClass('active').attr('aria-selected', 'true');
+                $('#' + tabId + '-content').addClass('active');
+            });
+
+            // Dashboard Folder Click Handler
+            $('.dashboard-folder').on('click', function() {
+                const folderName = $(this).find('.dashboard-label').text();
+                showNotification(`Opening ${folderName} dashboard...`);
+                
+                // Simulate opening dashboard
+                setTimeout(() => {
+                    showNotification(`${folderName} dashboard loaded successfully!`);
+                }, 1000);
+            });
+
+            // Report Folder Expand/Collapse
+            $('.folder-header').on('click', function() {
+                const $header = $(this);
+                const $content = $header.next('.folder-content');
+                const $icon = $header.find('.folder-icon');
+                const isExpanded = $header.attr('aria-expanded') === 'true';
+                
+                if (isExpanded) {
+                    $header.attr('aria-expanded', 'false').removeClass('expanded');
+                    $content.removeClass('expanded');
+                    $icon.removeClass('fa-chevron-down').addClass('fa-chevron-right');
+                } else {
+                    $header.attr('aria-expanded', 'true').addClass('expanded');
+                    $content.addClass('expanded');
+                    $icon.removeClass('fa-chevron-right').addClass('fa-chevron-down');
+                }
+            });
+
+            // Report Item Click Handler
+            $('.report-item').on('click', function() {
+                const reportName = $(this).find('.report-name').text();
+                const reportId = $(this).data('report');
+                
+                // Update modal title
+                $('#modalTitle').text(reportName);
+                
+                // Simulate Power BI report URL (replace with actual Power BI embed URL)
+                const reportUrl = `https://app.powerbi.com/reportEmbed?reportId=${reportId}&autoAuth=true&ctid=your-tenant-id`;
+                $('#reportViewer').attr('src', reportUrl);
+                
+                // Show modal
+                $('#reportModal').show().attr('aria-hidden', 'false');
+                $('body').css('overflow', 'hidden');
+            });
+
+            // Modal Close Handler
+            $('.close, .modal').on('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Close modal on Escape key
+            $(document).on('keydown', function(e) {
+                if (e.key === 'Escape' && $('#reportModal').is(':visible')) {
+                    closeModal();
+                }
+            });
+
+            function closeModal() {
+                $('#reportModal').hide().attr('aria-hidden', 'true');
+                $('#reportViewer').attr('src', '');
+                $('body').css('overflow', 'auto');
+            }
+
+            // Search Functionality
+            $('.search-input').on('input', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                
+                $('.report-folder').each(function() {
+                    const $folder = $(this);
+                    const folderName = $folder.find('.folder-name').text().toLowerCase();
+                    const $reports = $folder.find('.report-item');
+                    let hasVisibleReports = false;
+                    
+                    $reports.each(function() {
+                        const reportName = $(this).find('.report-name').text().toLowerCase();
+                        if (reportName.includes(searchTerm) || folderName.includes(searchTerm)) {
+                            $(this).show();
+                            hasVisibleReports = true;
+                        } else {
+                            $(this).hide();
+                        }
+                    });
+                    
+                    if (hasVisibleReports || folderName.includes(searchTerm)) {
+                        $folder.show();
+                    } else {
+                        $folder.hide();
+                    }
+                });
+            });
+
+            // KPI Card Click Handler
+            $('.kpi-card').on('click', function() {
+                const $card = $(this);
+                const value = $card.find('.kpi-value').text();
+                const label = $card.find('.kpi-label').text();
+                
+                showNotification(`Viewing detailed ${label}: ${value}`);
+                
+                // Add click animation
+                $card.addClass('clicked');
+                setTimeout(() => {
+                    $card.removeClass('clicked');
+                }, 200);
+            });
+
+            // Notification System
+            function showNotification(message) {
+                const notification = $(`
+                    <div class="notification" style="
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+                        color: white;
+                        padding: 1rem 1.5rem;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+                        z-index: 3000;
+                        transform: translateX(100%);
+                        transition: transform 0.3s ease;
+                    ">
+                        <i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>
+                        ${message}
+                    </div>
+                `);
+                
+                $('body').append(notification);
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.css('transform', 'translateX(0)');
+                }, 100);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.css('transform', 'translateX(100%)');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, 3000);
+            }
+
+            // Keyboard Navigation
+            $('.kpi-tab, .dashboard-folder, .folder-header, .report-item').on('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    $(this).click();
+                }
+            });
+
+            // Add loading states
+            $('.kpi-card, .dashboard-folder, .report-item').on('click', function() {
+                const $element = $(this);
+                $element.css('opacity', '0.7');
+                
+                setTimeout(() => {
+                    $element.css('opacity', '1');
+                }, 500);
+            });
+
+            // Initialize tooltips for better UX
+            $('[aria-label]').each(function() {
+                $(this).attr('title', $(this).attr('aria-label'));
+            });
+        });
+    </script>
+</body>
+</html>
