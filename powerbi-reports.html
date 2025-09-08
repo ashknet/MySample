@@ -228,6 +228,12 @@
             font-size: 0.9rem;
         }
 
+        .dashboard-count {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+
         /* Report Section */
         .report-section {
             background: white;
@@ -509,103 +515,12 @@
                 Key Performance Indicators
             </h2>
             
-            <div class="kpi-tabs" role="tablist">
-                <button class="kpi-tab active" data-tab="finance" role="tab" aria-selected="true" aria-controls="finance-content">
-                    <i class="fas fa-dollar-sign"></i> Finance
-                </button>
-                <button class="kpi-tab" data-tab="operations" role="tab" aria-selected="false" aria-controls="operations-content">
-                    <i class="fas fa-cogs"></i> Operations
-                </button>
-                <button class="kpi-tab" data-tab="patient-experience" role="tab" aria-selected="false" aria-controls="patient-experience-content">
-                    <i class="fas fa-user-heart"></i> Patient Experience
-                </button>
-                <button class="kpi-tab" data-tab="quality" role="tab" aria-selected="false" aria-controls="quality-content">
-                    <i class="fas fa-award"></i> Quality
-                </button>
+            <div class="kpi-tabs" role="tablist" id="kpi-tabs-container">
+                <!-- Dynamic tabs will be populated here -->
             </div>
 
-            <div class="kpi-content active" id="finance-content" role="tabpanel" aria-labelledby="finance-tab">
-                <div class="kpi-grid">
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Total Revenue: $2,450,000">
-                        <div class="kpi-value">$2.45M</div>
-                        <div class="kpi-label">Total Revenue</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Patient Count: 52,319">
-                        <div class="kpi-value">52,319</div>
-                        <div class="kpi-label">Patient Count</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Average Length of Stay: 3.2 days">
-                        <div class="kpi-value">3.2</div>
-                        <div class="kpi-label">Avg. Length of Stay</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Readmission Rate: 5.8%">
-                        <div class="kpi-value">5.8%</div>
-                        <div class="kpi-label">Readmission Rate</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="kpi-content" id="operations-content" role="tabpanel" aria-labelledby="operations-tab">
-                <div class="kpi-grid">
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Bed Occupancy: 87%">
-                        <div class="kpi-value">87%</div>
-                        <div class="kpi-label">Bed Occupancy</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Emergency Wait Time: 18 minutes">
-                        <div class="kpi-value">18m</div>
-                        <div class="kpi-label">ER Wait Time</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Surgery Utilization: 92%">
-                        <div class="kpi-value">92%</div>
-                        <div class="kpi-label">Surgery Utilization</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Staff Productivity: 94%">
-                        <div class="kpi-value">94%</div>
-                        <div class="kpi-label">Staff Productivity</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="kpi-content" id="patient-experience-content" role="tabpanel" aria-labelledby="patient-experience-tab">
-                <div class="kpi-grid">
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Patient Satisfaction: 4.7/5">
-                        <div class="kpi-value">4.7/5</div>
-                        <div class="kpi-label">Patient Satisfaction</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Net Promoter Score: 78">
-                        <div class="kpi-value">78</div>
-                        <div class="kpi-label">Net Promoter Score</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Response Time: 2.1 hours">
-                        <div class="kpi-value">2.1h</div>
-                        <div class="kpi-label">Response Time</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Complaint Resolution: 98%">
-                        <div class="kpi-value">98%</div>
-                        <div class="kpi-label">Complaint Resolution</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="kpi-content" id="quality-content" role="tabpanel" aria-labelledby="quality-tab">
-                <div class="kpi-grid">
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Infection Rate: 0.8%">
-                        <div class="kpi-value">0.8%</div>
-                        <div class="kpi-label">Infection Rate</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Mortality Rate: 1.2%">
-                        <div class="kpi-value">1.2%</div>
-                        <div class="kpi-label">Mortality Rate</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Safety Score: 96">
-                        <div class="kpi-value">96</div>
-                        <div class="kpi-label">Safety Score</div>
-                    </div>
-                    <div class="kpi-card" tabindex="0" role="button" aria-label="Quality Rating: 4.8/5">
-                        <div class="kpi-value">4.8/5</div>
-                        <div class="kpi-label">Quality Rating</div>
-                    </div>
-                </div>
+            <div id="kpi-content-container">
+                <!-- Dynamic KPI content will be populated here -->
             </div>
         </section>
 
@@ -616,62 +531,8 @@
                 Dashboard Folders
             </h2>
             
-            <div class="dashboard-grid">
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Finance Dashboard - 12 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <div class="dashboard-label">Finance Dashboard</div>
-                </div>
-                
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Operations Dashboard - 8 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <div class="dashboard-label">Operations</div>
-                </div>
-                
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Patient Care Dashboard - 15 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-user-md"></i>
-                    </div>
-                    <div class="dashboard-label">Patient Care</div>
-                </div>
-                
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Quality Metrics Dashboard - 6 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <div class="dashboard-label">Quality Metrics</div>
-                </div>
-                
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="HR Analytics Dashboard - 9 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="dashboard-label">HR Analytics</div>
-                </div>
-                
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Supply Chain Dashboard - 7 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-boxes"></i>
-                    </div>
-                    <div class="dashboard-label">Supply Chain</div>
-                </div>
-                
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Clinical Research Dashboard - 11 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-flask"></i>
-                    </div>
-                    <div class="dashboard-label">Clinical Research</div>
-                </div>
-                
-                <div class="dashboard-folder" tabindex="0" role="button" aria-label="Emergency Services Dashboard - 5 reports">
-                    <div class="dashboard-icon">
-                        <i class="fas fa-ambulance"></i>
-                    </div>
-                    <div class="dashboard-label">Emergency Services</div>
-                </div>
+            <div class="dashboard-grid" id="dashboard-grid-container">
+                <!-- Dynamic dashboard folders will be populated here -->
             </div>
         </section>
 
@@ -814,9 +675,615 @@
     </div>
 
     <script>
+        // Real data from Power BI server
+        const kpiData = {
+            "Id": null,
+            "Name": null,
+            "Path": "/Folders?$filter=Path%20eq%20%27%2FKPIs%27",
+            "ParentFolderId": null,
+            "Description": null,
+            "URL": null,
+            "FolderURL": null,
+            "Type": null,
+            "Hidden": false,
+            "SubFolders": [
+                {
+                    "Id": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                    "Name": "KPIs",
+                    "Path": "/KPIs",
+                    "ParentFolderId": "6e0dbda3-3cfe-43bf-9629-db4a1619f01f",
+                    "Description": "At a Glance",
+                    "URL": "https://ashoktest.com/Reports//KPIs?&rs:embed=true",
+                    "FolderURL": null,
+                    "Type": "Folder",
+                    "Hidden": false,
+                    "SubFolders": [
+                        {
+                            "Id": "a21094c5-d093-46c9-808a-fc1814b0f0ff",
+                            "Name": "ED",
+                            "Path": "/KPIs/ED",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": "Department",
+                            "URL": "https://ashoktest.com/Reports//KPIs/ED?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        },
+                        {
+                            "Id": "a24c37b3-3e67-4055-835e-fb26296b837c",
+                            "Name": "Executive",
+                            "Path": "/KPIs/Executive",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//KPIs/Executive?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        },
+                        {
+                            "Id": "89b6bea9-319c-49a0-99db-e0629b09cd27",
+                            "Name": "HVI",
+                            "Path": "/KPIs/HVI",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": "Department",
+                            "URL": "https://ashoktest.com/Reports//KPIs/HVI?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        },
+                        {
+                            "Id": "97a25fa2-4016-4971-9b73-7fab75a9689e",
+                            "Name": "Lab",
+                            "Path": "/KPIs/Lab",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//KPIs/Lab?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        },
+                        {
+                            "Id": "2f919651-d060-4286-9128-afe647950799",
+                            "Name": "Nursing",
+                            "Path": "/KPIs/Nursing",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": "Department",
+                            "URL": "https://ashoktest.com/Reports//KPIs/Nursing?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        },
+                        {
+                            "Id": "1ffda99a-93c1-4d3e-a572-9b1054bfb73f",
+                            "Name": "Oncology and Women's Services",
+                            "Path": "/KPIs/Oncology and Women's Services",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": "Department",
+                            "URL": "https://ashoktest.com/Reports//KPIs/Oncology and Women's Services?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "b5410639-9f11-4249-af04-7170a0822282",
+                                    "Name": "Oncology_Consults",
+                                    "Path": "/KPIs/Oncology and Women's Services/Oncology_Consults",
+                                    "ParentFolderId": "1ffda99a-93c1-4d3e-a572-9b1054bfb73f",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/KPIs/Oncology and Women's Services/Oncology_Consults?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "1ac96d9e-2c0c-488b-949b-8972173a8f43",
+                                    "Name": "Oncology_Finance",
+                                    "Path": "/KPIs/Oncology and Women's Services/Oncology_Finance",
+                                    "ParentFolderId": "1ffda99a-93c1-4d3e-a572-9b1054bfb73f",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/KPIs/Oncology and Women's Services/Oncology_Finance?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "4a211cc0-05cc-4ebe-91fc-679060f6dec3",
+                                    "Name": "Oncology_PatientCount",
+                                    "Path": "/KPIs/Oncology and Women's Services/Oncology_PatientCount",
+                                    "ParentFolderId": "1ffda99a-93c1-4d3e-a572-9b1054bfb73f",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/KPIs/Oncology and Women's Services/Oncology_PatientCount?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "27933fc8-0855-44ee-bf03-383af9392ae2",
+                                    "Name": "Oncology_RVU",
+                                    "Path": "/KPIs/Oncology and Women's Services/Oncology_RVU",
+                                    "ParentFolderId": "1ffda99a-93c1-4d3e-a572-9b1054bfb73f",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/KPIs/Oncology and Women's Services/Oncology_RVU?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "cc184681-66e1-4135-85b6-83b931159e6d",
+                                    "Name": "Oncology_Visit",
+                                    "Path": "/KPIs/Oncology and Women's Services/Oncology_Visit",
+                                    "ParentFolderId": "1ffda99a-93c1-4d3e-a572-9b1054bfb73f",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/KPIs/Oncology and Women's Services/Oncology_Visit?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "cd6692f6-e6f9-4be5-bc67-91f5fc5cf5f7",
+                            "Name": "Quality",
+                            "Path": "/KPIs/Quality",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//KPIs/Quality?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        },
+                        {
+                            "Id": "7b521e7f-7eb9-43b3-9855-a1f8fd60ef02",
+                            "Name": "SEP Quality",
+                            "Path": "/KPIs/SEP Quality",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//KPIs/SEP Quality?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        }
+                    ],
+                    "Reports": [
+                        {
+                            "Id": "4acdbfd3-5416-41bf-923f-53e392dd48a0",
+                            "Name": "Coming_Soon_Report",
+                            "Path": "/KPIs/Coming_Soon_Report",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": "Main Page (Report)",
+                            "URL": "https://ashoktest.com/Reports/report/KPIs/Coming_Soon_Report?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                            "FolderURL": null,
+                            "Type": "Report",
+                            "Hidden": false
+                        },
+                        {
+                            "Id": "0417945f-b371-466b-903d-4f6ed752133b",
+                            "Name": "Coming Soon ",
+                            "Path": "/KPIs/Coming Soon",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": "Main page",
+                            "URL": "https://ashoktest.com/Reports/powerbi/KPIs/Coming Soon?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                            "FolderURL": null,
+                            "Type": "PowerBIReport",
+                            "Hidden": false
+                        },
+                        {
+                            "Id": "2b1dfa5e-9641-4055-9e1d-3eb1682845d5",
+                            "Name": "Coming Soon Updated",
+                            "Path": "/KPIs/Coming Soon Updated",
+                            "ParentFolderId": "c5e4578b-73d8-4b02-bb38-3a556032b681",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports/powerbi/KPIs/Coming Soon Updated?rc:toolbar=false&rs:embed=true&rc:showbackbutton=true",
+                            "FolderURL": null,
+                            "Type": "PowerBIReport",
+                            "Hidden": false
+                        }
+                    ]
+                }
+            ],
+            "Reports": []
+        };
+
+        const dashboardData = {
+            "Id": null,
+            "Name": null,
+            "Path": "/Folders?$filter=Path%20eq%20%27%2FDashboards%27",
+            "ParentFolderId": null,
+            "Description": null,
+            "URL": null,
+            "FolderURL": null,
+            "Type": null,
+            "Hidden": false,
+            "SubFolders": [
+                {
+                    "Id": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                    "Name": "Dashboards",
+                    "Path": "/Dashboards",
+                    "ParentFolderId": "6e0dbda3-3cfe-43bf-9629-db4a1619f01f",
+                    "Description": null,
+                    "URL": "https://ashoktest.com/Reports//Dashboards?&rs:embed=true",
+                    "FolderURL": null,
+                    "Type": "Folder",
+                    "Hidden": false,
+                    "SubFolders": [
+                        {
+                            "Id": "4480c5fc-0008-4928-8908-e4c153aafced",
+                            "Name": "ED",
+                            "Path": "/Dashboards/ED",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/ED?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "acd7a9cd-b8fd-4456-a009-59296cb29596",
+                                    "Name": "ED Dashboard",
+                                    "Path": "/Dashboards/ED/ED Dashboard",
+                                    "ParentFolderId": "4480c5fc-0008-4928-8908-e4c153aafced",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/ED/ED Dashboard?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "c6b87b9b-97e8-4536-87c6-89cb9716bff4",
+                            "Name": "Finance",
+                            "Path": "/Dashboards/Finance",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Finance?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "50d0a450-bb6e-441e-9530-685253269fbf",
+                                    "Name": "Payor Analysis (XLSX)",
+                                    "Path": "/Dashboards/Finance/Payor Analysis (XLSX)",
+                                    "ParentFolderId": "c6b87b9b-97e8-4536-87c6-89cb9716bff4",
+                                    "Description": "Excel worksheet",
+                                    "URL": "https://ashoktest.com/Reports/report/Dashboards/Finance/Payor Analysis (XLSX)?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "Report",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "e081bbd7-2f6d-4994-9a29-d7bd451928ae",
+                                    "Name": "Payor Analysis",
+                                    "Path": "/Dashboards/Finance/Payor Analysis",
+                                    "ParentFolderId": "c6b87b9b-97e8-4536-87c6-89cb9716bff4",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Finance/Payor Analysis?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "16d82c25-c85f-4a3c-931e-9315490ee516",
+                                    "Name": "SEH Daily Flash Dashboard",
+                                    "Path": "/Dashboards/Finance/SEH Daily Flash Dashboard",
+                                    "ParentFolderId": "c6b87b9b-97e8-4536-87c6-89cb9716bff4",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Finance/SEH Daily Flash Dashboard?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "a6b6ce78-0836-4a37-8988-4f654b6085f6",
+                                    "Name": "SEP Daily Flash Dashboard",
+                                    "Path": "/Dashboards/Finance/SEP Daily Flash Dashboard",
+                                    "ParentFolderId": "c6b87b9b-97e8-4536-87c6-89cb9716bff4",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Finance/SEP Daily Flash Dashboard?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "fa25949f-df6f-4552-99ad-160cc329a505",
+                                    "Name": "SEP Income Statement Dashboard",
+                                    "Path": "/Dashboards/Finance/SEP Income Statement Dashboard",
+                                    "ParentFolderId": "c6b87b9b-97e8-4536-87c6-89cb9716bff4",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Finance/SEP Income Statement Dashboard?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "420a9056-7937-46c5-b2de-0b1358b8a7da",
+                            "Name": "HVI",
+                            "Path": "/Dashboards/HVI",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/HVI?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": []
+                        },
+                        {
+                            "Id": "ad9ae5a9-871d-4da2-aa90-0046bd8118d7",
+                            "Name": "Information System",
+                            "Path": "/Dashboards/Information System",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Information System?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "f9aa898a-21bc-45ed-ad2e-6344a65ec51f",
+                                    "Name": "PBI Adoption",
+                                    "Path": "/Dashboards/Information System/PBI Adoption",
+                                    "ParentFolderId": "ad9ae5a9-871d-4da2-aa90-0046bd8118d7",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Information System/PBI Adoption?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "d44464e3-e4b9-4059-a94a-c9fcb598b903",
+                            "Name": "Lab",
+                            "Path": "/Dashboards/Lab",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Lab?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "9b4e6398-09c1-46eb-b070-bde152b089ab",
+                                    "Name": "Microbiology",
+                                    "Path": "/Dashboards/Lab/Microbiology",
+                                    "ParentFolderId": "d44464e3-e4b9-4059-a94a-c9fcb598b903",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Lab/Microbiology?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "5c388dd9-4013-44e7-8693-d642da03ed89",
+                            "Name": "Nursing",
+                            "Path": "/Dashboards/Nursing",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Nursing?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "044ce21f-a45a-4df9-adb0-6319b64309d3",
+                                    "Name": "LOS Sustainability",
+                                    "Path": "/Dashboards/Nursing/LOS Sustainability",
+                                    "ParentFolderId": "5c388dd9-4013-44e7-8693-d642da03ed89",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Nursing/LOS Sustainability?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "87a39f5e-aafc-4396-aa1d-ca74ecda142f",
+                                    "Name": "Midas LOS",
+                                    "Path": "/Dashboards/Nursing/Midas LOS",
+                                    "ParentFolderId": "5c388dd9-4013-44e7-8693-d642da03ed89",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Nursing/Midas LOS?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "464d8049-1593-4ce3-96f3-108e0879bf43",
+                                    "Name": "Operational Metrics – Overview",
+                                    "Path": "/Dashboards/Nursing/Operational Metrics – Overview",
+                                    "ParentFolderId": "5c388dd9-4013-44e7-8693-d642da03ed89",
+                                    "Description": "Mike Report",
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Nursing/Operational Metrics – Overview?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "e8aa721c-2b1e-440d-9432-e237235ba843",
+                                    "Name": "Operational Metrics - Self Service",
+                                    "Path": "/Dashboards/Nursing/Operational Metrics - Self Service",
+                                    "ParentFolderId": "5c388dd9-4013-44e7-8693-d642da03ed89",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Nursing/Operational Metrics - Self Service?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "770fd4ad-4096-46b6-81b2-50c8fffdf463",
+                            "Name": "Oncology and Women's Services",
+                            "Path": "/Dashboards/Oncology and Women's Services",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Oncology and Women's Services?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "36e2f9dc-69a5-4450-92b7-cfc0ca464fa7",
+                                    "Name": "Oncology Aria",
+                                    "Path": "/Dashboards/Oncology and Women's Services/Oncology Aria",
+                                    "ParentFolderId": "770fd4ad-4096-46b6-81b2-50c8fffdf463",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Oncology and Women's Services/Oncology Aria?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "c4950852-acf7-4dc3-8c14-07f40c71ee53",
+                                    "Name": "Oncology Consults Dashboard",
+                                    "Path": "/Dashboards/Oncology and Women's Services/Oncology Consults Dashboard",
+                                    "ParentFolderId": "770fd4ad-4096-46b6-81b2-50c8fffdf463",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Oncology and Women's Services/Oncology Consults Dashboard?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "7da54103-8716-4dbd-b659-8f5bb2f93d27",
+                                    "Name": "Oncology Patient Experience",
+                                    "Path": "/Dashboards/Oncology and Women's Services/Oncology Patient Experience",
+                                    "ParentFolderId": "770fd4ad-4096-46b6-81b2-50c8fffdf463",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Oncology and Women's Services/Oncology Patient Experience?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "c1970ee3-56d9-488b-bf43-5f0f3f8d7d67",
+                            "Name": "Patient Experience",
+                            "Path": "/Dashboards/Patient Experience",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Patient Experience?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "9e540ca2-f489-4368-86de-a3b6a76ed137",
+                                    "Name": "Customer Call Experience",
+                                    "Path": "/Dashboards/Patient Experience/Customer Call Experience",
+                                    "ParentFolderId": "c1970ee3-56d9-488b-bf43-5f0f3f8d7d67",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Patient Experience/Customer Call Experience?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "308401c6-fbe8-4897-8095-f5a8e7475e38",
+                            "Name": "Quality",
+                            "Path": "/Dashboards/Quality",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Quality?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "b64ba25f-b6bc-4a83-ae44-d73cbdcd472c",
+                                    "Name": "Blood Glucose Recorded Date",
+                                    "Path": "/Dashboards/Quality/Blood Glucose Recorded Date",
+                                    "ParentFolderId": "308401c6-fbe8-4897-8095-f5a8e7475e38",
+                                    "Description": "This report is intended to monitor and trend potential patient harm events related to hospital inpatient severe hyper or hypoglycemia events.",
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Quality/Blood Glucose Recorded Date?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                },
+                                {
+                                    "Id": "47004d9b-f3d1-4122-a273-3d2e1ea960c5",
+                                    "Name": "Referral Dashboard",
+                                    "Path": "/Dashboards/Quality/Referral Dashboard",
+                                    "ParentFolderId": "308401c6-fbe8-4897-8095-f5a8e7475e38",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Quality/Referral Dashboard?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        },
+                        {
+                            "Id": "350a4a24-bcc2-4d25-bc43-15774762458d",
+                            "Name": "Z_Ortho",
+                            "Path": "/Dashboards/Z_Ortho",
+                            "ParentFolderId": "11ff7003-e8d6-473f-a834-2d3cec041da1",
+                            "Description": null,
+                            "URL": "https://ashoktest.com/Reports//Dashboards/Z_Ortho?&rs:embed=true",
+                            "FolderURL": null,
+                            "Type": "Folder",
+                            "Hidden": false,
+                            "SubFolders": [],
+                            "Reports": [
+                                {
+                                    "Id": "dbc442be-f986-4d1d-8309-5baef40f6c0f",
+                                    "Name": "Ortho Volume YTD",
+                                    "Path": "/Dashboards/Z_Ortho/Ortho Volume YTD",
+                                    "ParentFolderId": "350a4a24-bcc2-4d25-bc43-15774762458d",
+                                    "Description": null,
+                                    "URL": "https://ashoktest.com/Reports/powerbi/Dashboards/Z_Ortho/Ortho Volume YTD?&rs:embed=true",
+                                    "FolderURL": null,
+                                    "Type": "PowerBIReport",
+                                    "Hidden": false
+                                }
+                            ]
+                        }
+                    ],
+                    "Reports": []
+                }
+            ],
+            "Reports": []
+        };
+
         $(document).ready(function() {
+            // Initialize the page with real data
+            initializeKPISection();
+            initializeDashboardSection();
+            initializeReportSection();
+
             // KPI Tab Functionality
-            $('.kpi-tab').on('click', function() {
+            $(document).on('click', '.kpi-tab', function() {
                 const tabId = $(this).data('tab');
                 
                 // Remove active class from all tabs and content
@@ -829,14 +1296,20 @@
             });
 
             // Dashboard Folder Click Handler
-            $('.dashboard-folder').on('click', function() {
-                const folderName = $(this).find('.dashboard-label').text();
+            $(document).on('click', '.dashboard-folder', function() {
+                const $folder = $(this);
+                const folderName = $folder.find('.dashboard-label').text();
+                const folderUrl = $folder.data('folder-url');
+                
                 showNotification(`Opening ${folderName} dashboard...`);
                 
-                // Simulate opening dashboard
-                setTimeout(() => {
-                    showNotification(`${folderName} dashboard loaded successfully!`);
-                }, 1000);
+                // Open the actual Power BI dashboard URL
+                if (folderUrl) {
+                    window.open(folderUrl, '_blank');
+                    showNotification(`${folderName} dashboard opened in new tab!`);
+                } else {
+                    showNotification(`${folderName} dashboard URL not available`);
+                }
             });
 
             // Report Folder Expand/Collapse
@@ -858,20 +1331,27 @@
             });
 
             // Report Item Click Handler
-            $('.report-item').on('click', function() {
-                const reportName = $(this).find('.report-name').text();
-                const reportId = $(this).data('report');
+            $(document).on('click', '.report-item', function() {
+                const $reportItem = $(this);
+                const reportName = $reportItem.find('.report-name').text();
+                const reportUrl = $reportItem.data('report-url');
+                const reportType = $reportItem.data('report-type');
                 
                 // Update modal title
                 $('#modalTitle').text(reportName);
                 
-                // Simulate Power BI report URL (replace with actual Power BI embed URL)
-                const reportUrl = `https://app.powerbi.com/reportEmbed?reportId=${reportId}&autoAuth=true&ctid=your-tenant-id`;
-                $('#reportViewer').attr('src', reportUrl);
-                
-                // Show modal
-                $('#reportModal').show().attr('aria-hidden', 'false');
-                $('body').css('overflow', 'hidden');
+                // Use the actual Power BI report URL from the data
+                if (reportUrl) {
+                    $('#reportViewer').attr('src', reportUrl);
+                    
+                    // Show modal
+                    $('#reportModal').show().attr('aria-hidden', 'false');
+                    $('body').css('overflow', 'hidden');
+                    
+                    showNotification(`Loading ${reportName}...`);
+                } else {
+                    showNotification(`Report URL not available for ${reportName}`);
+                }
             });
 
             // Modal Close Handler
@@ -997,6 +1477,235 @@
                 $(this).attr('title', $(this).attr('aria-label'));
             });
         });
+
+        // Initialize KPI Section with real data
+        function initializeKPISection() {
+            const kpiFolders = kpiData.SubFolders[0].SubFolders;
+            const tabsContainer = $('#kpi-tabs-container');
+            const contentContainer = $('#kpi-content-container');
+            
+            // Create tabs for each department
+            kpiFolders.forEach((folder, index) => {
+                const tabId = folder.Name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+                const iconClass = getIconForDepartment(folder.Name);
+                const isActive = index === 0;
+                
+                // Create tab button
+                const tabButton = $(`
+                    <button class="kpi-tab ${isActive ? 'active' : ''}" 
+                            data-tab="${tabId}" 
+                            role="tab" 
+                            aria-selected="${isActive}" 
+                            aria-controls="${tabId}-content">
+                        <i class="${iconClass}"></i> ${folder.Name}
+                    </button>
+                `);
+                tabsContainer.append(tabButton);
+                
+                // Create tab content
+                const tabContent = $(`
+                    <div class="kpi-content ${isActive ? 'active' : ''}" 
+                         id="${tabId}-content" 
+                         role="tabpanel" 
+                         aria-labelledby="${tabId}-tab">
+                        <div class="kpi-grid">
+                            ${generateKPICards(folder)}
+                        </div>
+                    </div>
+                `);
+                contentContainer.append(tabContent);
+            });
+        }
+
+        // Initialize Dashboard Section with real data
+        function initializeDashboardSection() {
+            const dashboardFolders = dashboardData.SubFolders[0].SubFolders;
+            const gridContainer = $('#dashboard-grid-container');
+            
+            dashboardFolders.forEach(folder => {
+                const reportCount = folder.Reports ? folder.Reports.length : 0;
+                const iconClass = getIconForDepartment(folder.Name);
+                
+                const dashboardFolder = $(`
+                    <div class="dashboard-folder" 
+                         tabindex="0" 
+                         role="button" 
+                         aria-label="${folder.Name} Dashboard - ${reportCount} reports"
+                         data-folder-id="${folder.Id}"
+                         data-folder-url="${folder.URL}">
+                        <div class="dashboard-icon">
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <div class="dashboard-label">${folder.Name}</div>
+                        <div class="dashboard-count">${reportCount} reports</div>
+                    </div>
+                `);
+                gridContainer.append(dashboardFolder);
+            });
+        }
+
+        // Initialize Report Section with real data
+        function initializeReportSection() {
+            const reportTree = $('.report-tree');
+            reportTree.empty();
+            
+            // Add KPI reports
+            const kpiFolder = kpiData.SubFolders[0];
+            if (kpiFolder.Reports && kpiFolder.Reports.length > 0) {
+                const kpiReportsFolder = createReportFolder('KPIs', kpiFolder.Reports, 'fas fa-tachometer-alt');
+                reportTree.append(kpiReportsFolder);
+            }
+            
+            // Add Dashboard reports
+            const dashboardFolder = dashboardData.SubFolders[0];
+            dashboardFolder.SubFolders.forEach(folder => {
+                if (folder.Reports && folder.Reports.length > 0) {
+                    const reportFolder = createReportFolder(folder.Name, folder.Reports, getIconForDepartment(folder.Name));
+                    reportTree.append(reportFolder);
+                }
+            });
+        }
+
+        // Helper function to create report folder structure
+        function createReportFolder(folderName, reports, iconClass) {
+            const folderId = folderName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+            
+            const folderHtml = $(`
+                <div class="report-folder">
+                    <div class="folder-header" 
+                         tabindex="0" 
+                         role="button" 
+                         aria-expanded="false" 
+                         aria-controls="${folderId}-reports">
+                        <i class="fas fa-chevron-right folder-icon"></i>
+                        <span class="folder-name">${folderName}</span>
+                        <span class="folder-count">${reports.length} files</span>
+                    </div>
+                    <div class="folder-content" id="${folderId}-reports">
+                        ${reports.map(report => `
+                            <div class="report-item" 
+                                 tabindex="0" 
+                                 role="button" 
+                                 data-report-id="${report.Id}"
+                                 data-report-url="${report.URL}"
+                                 data-report-type="${report.Type}">
+                                <i class="${getReportIcon(report.Type)} report-icon"></i>
+                                <span class="report-name">${report.Name}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `);
+            
+            return folderHtml;
+        }
+
+        // Helper function to generate KPI cards for a department
+        function generateKPICards(folder) {
+            const sampleKPIs = getSampleKPIsForDepartment(folder.Name);
+            return sampleKPIs.map(kpi => `
+                <div class="kpi-card" 
+                     tabindex="0" 
+                     role="button" 
+                     aria-label="${kpi.label}: ${kpi.value}"
+                     data-kpi-name="${kpi.label}">
+                    <div class="kpi-value">${kpi.value}</div>
+                    <div class="kpi-label">${kpi.label}</div>
+                </div>
+            `).join('');
+        }
+
+        // Helper function to get sample KPIs for each department
+        function getSampleKPIsForDepartment(departmentName) {
+            const kpiTemplates = {
+                'ED': [
+                    { value: '18m', label: 'Avg Wait Time' },
+                    { value: '87%', label: 'Bed Occupancy' },
+                    { value: '4.2h', label: 'Length of Stay' },
+                    { value: '92%', label: 'Patient Satisfaction' }
+                ],
+                'Executive': [
+                    { value: '$2.45M', label: 'Total Revenue' },
+                    { value: '52,319', label: 'Patient Count' },
+                    { value: '3.2', label: 'Avg Length of Stay' },
+                    { value: '5.8%', label: 'Readmission Rate' }
+                ],
+                'HVI': [
+                    { value: '94%', label: 'Procedure Success' },
+                    { value: '2.1h', label: 'Avg Procedure Time' },
+                    { value: '98%', label: 'Patient Satisfaction' },
+                    { value: '1.2%', label: 'Complication Rate' }
+                ],
+                'Lab': [
+                    { value: '2.5h', label: 'Avg Turnaround' },
+                    { value: '99.2%', label: 'Accuracy Rate' },
+                    { value: '1,250', label: 'Daily Tests' },
+                    { value: '4.8/5', label: 'Quality Rating' }
+                ],
+                'Nursing': [
+                    { value: '94%', label: 'Staff Productivity' },
+                    { value: '3.1', label: 'Patient Ratio' },
+                    { value: '96%', label: 'Care Quality' },
+                    { value: '2.8%', label: 'Turnover Rate' }
+                ],
+                'Oncology and Women\'s Services': [
+                    { value: '156', label: 'Active Patients' },
+                    { value: '89%', label: 'Treatment Success' },
+                    { value: '4.7/5', label: 'Patient Experience' },
+                    { value: '78%', label: '5-Year Survival' }
+                ],
+                'Quality': [
+                    { value: '0.8%', label: 'Infection Rate' },
+                    { value: '96', label: 'Safety Score' },
+                    { value: '98%', label: 'Compliance Rate' },
+                    { value: '4.8/5', label: 'Quality Rating' }
+                ],
+                'SEP Quality': [
+                    { value: '97%', label: 'Quality Score' },
+                    { value: '1.1%', label: 'Error Rate' },
+                    { value: '99%', label: 'Compliance' },
+                    { value: '4.9/5', label: 'Patient Rating' }
+                ]
+            };
+            
+            return kpiTemplates[departmentName] || [
+                { value: 'N/A', label: 'No Data' },
+                { value: 'N/A', label: 'No Data' },
+                { value: 'N/A', label: 'No Data' },
+                { value: 'N/A', label: 'No Data' }
+            ];
+        }
+
+        // Helper function to get appropriate icon for department
+        function getIconForDepartment(departmentName) {
+            const iconMap = {
+                'ED': 'fas fa-ambulance',
+                'Executive': 'fas fa-user-tie',
+                'HVI': 'fas fa-heartbeat',
+                'Lab': 'fas fa-flask',
+                'Nursing': 'fas fa-user-nurse',
+                'Oncology and Women\'s Services': 'fas fa-ribbon',
+                'Quality': 'fas fa-award',
+                'SEP Quality': 'fas fa-shield-alt',
+                'Finance': 'fas fa-dollar-sign',
+                'Information System': 'fas fa-server',
+                'Patient Experience': 'fas fa-user-heart',
+                'Z_Ortho': 'fas fa-bone'
+            };
+            
+            return iconMap[departmentName] || 'fas fa-chart-bar';
+        }
+
+        // Helper function to get appropriate icon for report type
+        function getReportIcon(reportType) {
+            const iconMap = {
+                'PowerBIReport': 'fas fa-chart-line',
+                'Report': 'fas fa-file-alt',
+                'Folder': 'fas fa-folder'
+            };
+            
+            return iconMap[reportType] || 'fas fa-file';
+        }
     </script>
 </body>
 </html>
