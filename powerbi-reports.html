@@ -22,10 +22,10 @@
 
         /* Header Styles */
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
             color: white;
-            padding: 1rem 2rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -35,160 +35,175 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
+            padding: 0 2rem;
         }
 
         .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
+            font-size: 1.5rem;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            padding: 1rem 0;
         }
 
         .nav-menu {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            position: relative;
         }
 
         .nav-menu li a {
             color: white;
             text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            display: block;
             transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
         }
 
-        .nav-menu li a:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom-color: #3498db;
+        }
+
+        .nav-menu li a.active {
+            background: rgba(52, 152, 219, 0.2);
         }
 
         /* Main Container */
         .main-container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 2rem;
             display: grid;
             grid-template-columns: 1fr 1fr;
             grid-template-rows: auto auto 1fr;
             gap: 2rem;
-            min-height: calc(100vh - 100px);
+            min-height: calc(100vh - 80px);
         }
 
         /* KPI Section */
         .kpi-section {
             grid-column: 1 / -1;
             background: white;
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecf0;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .section-title {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: #2c3e50;
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            margin: 0;
         }
 
-        .kpi-tabs {
+        .kpi-controls {
             display: flex;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid #ecf0f1;
+            gap: 1rem;
+            align-items: center;
         }
 
-        .kpi-tab {
-            padding: 1rem 1.5rem;
-            background: #f8f9fa;
-            border: none;
-            border-radius: 10px 10px 0 0;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            color: #6c757d;
-        }
-
-        .kpi-tab.active {
-            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
-            color: #2c3e50;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
-        }
-
-        .kpi-tab:hover:not(.active) {
-            background: #e9ecef;
-            transform: translateY(-1px);
-        }
-
-        .kpi-content {
-            display: none;
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        .kpi-content.active {
-            display: block;
-        }
-
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .kpi-card {
-            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+        .kpi-selector {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             color: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            text-align: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .kpi-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(116, 185, 255, 0.4);
-        }
-
-        .kpi-value {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .kpi-label {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
             font-size: 0.9rem;
-            opacity: 0.9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .kpi-selector:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .kpi-selector option {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .kpi-viewer {
+            height: 500px;
+            border: none;
+            width: 100%;
+            background: #f8f9fa;
+        }
+
+        .kpi-loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 500px;
+            background: #f8f9fa;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .kpi-loading i {
+            margin-right: 0.5rem;
+            animation: spin 1s linear infinite;
         }
 
         /* Dashboard Section */
         .dashboard-section {
             background: white;
-            border-radius: 15px;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecf0;
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-content {
             padding: 2rem;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e1e8ed;
         }
 
         .dashboard-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 1.5rem;
         }
 
         .dashboard-folder {
-            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
-            color: white;
-            padding: 1.5rem;
+            background: white;
+            border: 2px solid #e8ecf0;
             border-radius: 12px;
+            padding: 1.5rem;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -197,41 +212,31 @@
         }
 
         .dashboard-folder:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.4);
-        }
-
-        .dashboard-folder::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transform: rotate(45deg);
-            transition: all 0.6s;
-            opacity: 0;
-        }
-
-        .dashboard-folder:hover::before {
-            animation: shine 0.6s ease-in-out;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-color: #3498db;
         }
 
         .dashboard-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #3498db;
         }
 
         .dashboard-label {
-            font-weight: 500;
-            font-size: 0.9rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
         }
 
         .dashboard-count {
-            font-size: 0.7rem;
-            opacity: 0.8;
-            margin-top: 0.25rem;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            background: #ecf0f1;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            display: inline-block;
         }
 
         /* Report Section */
@@ -430,6 +435,17 @@
             100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
         }
 
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .main-container {
@@ -496,11 +512,16 @@
             </div>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="#home" aria-label="Home">Home</a></li>
-                    <li><a href="#my-reports" aria-label="My Reports">My Reports</a></li>
-                    <li><a href="#lab" aria-label="Lab">Lab</a></li>
-                    <li><a href="#quality" aria-label="Quality">Quality</a></li>
-                    <li><a href="#admin" aria-label="Admin">Admin</a></li>
+                    <li><a href="#home" class="nav-link active" data-department="home" aria-label="Home">Home</a></li>
+                    <li><a href="#ed" class="nav-link" data-department="ed" aria-label="Emergency Department">ED</a></li>
+                    <li><a href="#executive" class="nav-link" data-department="executive" aria-label="Executive">Executive</a></li>
+                    <li><a href="#hvi" class="nav-link" data-department="hvi" aria-label="HVI">HVI</a></li>
+                    <li><a href="#lab" class="nav-link" data-department="lab" aria-label="Lab">Lab</a></li>
+                    <li><a href="#nursing" class="nav-link" data-department="nursing" aria-label="Nursing">Nursing</a></li>
+                    <li><a href="#oncology" class="nav-link" data-department="oncology" aria-label="Oncology">Oncology</a></li>
+                    <li><a href="#quality" class="nav-link" data-department="quality" aria-label="Quality">Quality</a></li>
+                    <li><a href="#sep-quality" class="nav-link" data-department="sep-quality" aria-label="SEP Quality">SEP Quality</a></li>
+                    <li><a href="#admin" class="nav-link" data-department="admin" aria-label="Admin">Admin</a></li>
                 </ul>
             </nav>
         </div>
@@ -510,29 +531,37 @@
     <div class="main-container">
         <!-- KPI Section -->
         <section class="kpi-section" aria-labelledby="kpi-title">
-            <h2 class="section-title" id="kpi-title">
-                <i class="fas fa-tachometer-alt"></i>
-                Key Performance Indicators
-            </h2>
-            
-            <div class="kpi-tabs" role="tablist" id="kpi-tabs-container">
-                <!-- Dynamic tabs will be populated here -->
+            <div class="section-header">
+                <h2 class="section-title" id="kpi-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Key Performance Indicators
+                </h2>
+                <div class="kpi-controls">
+                    <select class="kpi-selector" id="kpi-report-selector">
+                        <option value="">Select a KPI Report...</option>
+                    </select>
+                </div>
             </div>
-
-            <div id="kpi-content-container">
-                <!-- Dynamic KPI content will be populated here -->
+            <div id="kpi-viewer-container">
+                <div class="kpi-loading">
+                    <i class="fas fa-spinner"></i>
+                    Select a department and KPI report to view
+                </div>
             </div>
         </section>
 
         <!-- Dashboard Section -->
         <section class="dashboard-section" aria-labelledby="dashboard-title">
-            <h2 class="section-title" id="dashboard-title">
-                <i class="fas fa-th-large"></i>
-                Dashboard Folders
-            </h2>
-            
-            <div class="dashboard-grid" id="dashboard-grid-container">
-                <!-- Dynamic dashboard folders will be populated here -->
+            <div class="dashboard-header">
+                <h2 class="section-title" id="dashboard-title">
+                    <i class="fas fa-th-large"></i>
+                    Dashboards
+                </h2>
+            </div>
+            <div class="dashboard-content">
+                <div class="dashboard-grid" id="dashboard-grid-container">
+                    <!-- Dynamic dashboard folders will be populated here -->
+                </div>
             </div>
         </section>
 
@@ -1276,39 +1305,43 @@
             "Reports": []
         };
 
-        $(document).ready(function() {
-            // Initialize the page with real data
-            initializeKPISection();
-            initializeDashboardSection();
-            initializeReportSection();
+        // Global variables
+        let currentDepartment = 'home';
+        let departmentData = {};
 
-            // KPI Tab Functionality
-            $(document).on('click', '.kpi-tab', function() {
-                const tabId = $(this).data('tab');
-                
-                // Remove active class from all tabs and content
-                $('.kpi-tab').removeClass('active').attr('aria-selected', 'false');
-                $('.kpi-content').removeClass('active');
-                
-                // Add active class to clicked tab and corresponding content
-                $(this).addClass('active').attr('aria-selected', 'true');
-                $('#' + tabId + '-content').addClass('active');
+        $(document).ready(function() {
+            // Initialize the page
+            initializePage();
+            
+            // Navigation menu functionality
+            $('.nav-link').on('click', function(e) {
+                e.preventDefault();
+                const department = $(this).data('department');
+                selectDepartment(department);
             });
 
-            // Dashboard Folder Click Handler
+            // KPI report selector functionality
+            $('#kpi-report-selector').on('change', function() {
+                const reportUrl = $(this).val();
+                if (reportUrl) {
+                    loadKPIReport(reportUrl);
+                }
+            });
+
+            // Dashboard Click Handler
             $(document).on('click', '.dashboard-folder', function() {
-                const $folder = $(this);
-                const folderName = $folder.find('.dashboard-label').text();
-                const folderUrl = $folder.data('folder-url');
+                const $dashboard = $(this);
+                const dashboardName = $dashboard.find('.dashboard-label').text();
+                const dashboardUrl = $dashboard.data('dashboard-url');
                 
-                showNotification(`Opening ${folderName} dashboard...`);
+                showNotification(`Opening ${dashboardName} dashboard...`);
                 
                 // Open the actual Power BI dashboard URL
-                if (folderUrl) {
-                    window.open(folderUrl, '_blank');
-                    showNotification(`${folderName} dashboard opened in new tab!`);
+                if (dashboardUrl) {
+                    window.open(dashboardUrl, '_blank');
+                    showNotification(`${dashboardName} dashboard opened in new tab!`);
                 } else {
-                    showNotification(`${folderName} dashboard URL not available`);
+                    showNotification(`${dashboardName} dashboard URL not available`);
                 }
             });
 
@@ -1478,234 +1511,201 @@
             });
         });
 
-        // Initialize KPI Section with real data
-        function initializeKPISection() {
+        // Initialize the page
+        function initializePage() {
+            // Organize data by department
+            organizeDataByDepartment();
+            
+            // Start with home view
+            selectDepartment('home');
+        }
+
+        // Organize data by department
+        function organizeDataByDepartment() {
+            // Process KPI data
             const kpiFolders = kpiData.SubFolders[0].SubFolders;
-            const tabsContainer = $('#kpi-tabs-container');
-            const contentContainer = $('#kpi-content-container');
-            
-            // Create tabs for each department
-            kpiFolders.forEach((folder, index) => {
-                const tabId = folder.Name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-                const iconClass = getIconForDepartment(folder.Name);
-                const isActive = index === 0;
-                
-                // Create tab button
-                const tabButton = $(`
-                    <button class="kpi-tab ${isActive ? 'active' : ''}" 
-                            data-tab="${tabId}" 
-                            role="tab" 
-                            aria-selected="${isActive}" 
-                            aria-controls="${tabId}-content">
-                        <i class="${iconClass}"></i> ${folder.Name}
-                    </button>
-                `);
-                tabsContainer.append(tabButton);
-                
-                // Create tab content
-                const tabContent = $(`
-                    <div class="kpi-content ${isActive ? 'active' : ''}" 
-                         id="${tabId}-content" 
-                         role="tabpanel" 
-                         aria-labelledby="${tabId}-tab">
-                        <div class="kpi-grid">
-                            ${generateKPICards(folder)}
-                        </div>
-                    </div>
-                `);
-                contentContainer.append(tabContent);
+            kpiFolders.forEach(folder => {
+                const deptKey = folder.Name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+                if (!departmentData[deptKey]) {
+                    departmentData[deptKey] = { kpis: [], dashboards: [], reports: [] };
+                }
+                departmentData[deptKey].kpis = folder.Reports || [];
             });
-        }
 
-        // Initialize Dashboard Section with real data
-        function initializeDashboardSection() {
+            // Process Dashboard data
             const dashboardFolders = dashboardData.SubFolders[0].SubFolders;
-            const gridContainer = $('#dashboard-grid-container');
-            
             dashboardFolders.forEach(folder => {
-                const reportCount = folder.Reports ? folder.Reports.length : 0;
-                const iconClass = getIconForDepartment(folder.Name);
-                
-                const dashboardFolder = $(`
-                    <div class="dashboard-folder" 
-                         tabindex="0" 
-                         role="button" 
-                         aria-label="${folder.Name} Dashboard - ${reportCount} reports"
-                         data-folder-id="${folder.Id}"
-                         data-folder-url="${folder.URL}">
-                        <div class="dashboard-icon">
-                            <i class="${iconClass}"></i>
-                        </div>
-                        <div class="dashboard-label">${folder.Name}</div>
-                        <div class="dashboard-count">${reportCount} reports</div>
-                    </div>
-                `);
-                gridContainer.append(dashboardFolder);
+                const deptKey = folder.Name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+                if (!departmentData[deptKey]) {
+                    departmentData[deptKey] = { kpis: [], dashboards: [], reports: [] };
+                }
+                departmentData[deptKey].dashboards = folder.Reports || [];
             });
-        }
 
-        // Initialize Report Section with real data
-        function initializeReportSection() {
-            const reportTree = $('.report-tree');
-            reportTree.empty();
-            
-            // Add KPI reports
-            const kpiFolder = kpiData.SubFolders[0];
-            if (kpiFolder.Reports && kpiFolder.Reports.length > 0) {
-                const kpiReportsFolder = createReportFolder('KPIs', kpiFolder.Reports, 'fas fa-tachometer-alt');
-                reportTree.append(kpiReportsFolder);
-            }
-            
-            // Add Dashboard reports
-            const dashboardFolder = dashboardData.SubFolders[0];
-            dashboardFolder.SubFolders.forEach(folder => {
-                if (folder.Reports && folder.Reports.length > 0) {
-                    const reportFolder = createReportFolder(folder.Name, folder.Reports, getIconForDepartment(folder.Name));
-                    reportTree.append(reportFolder);
+            // Add home data (all reports)
+            departmentData['home'] = {
+                kpis: kpiData.SubFolders[0].Reports || [],
+                dashboards: [],
+                reports: []
+            };
+
+            // Collect all reports for home
+            kpiFolders.forEach(folder => {
+                if (folder.Reports) {
+                    departmentData['home'].reports = departmentData['home'].reports.concat(folder.Reports);
+                }
+            });
+            dashboardFolders.forEach(folder => {
+                if (folder.Reports) {
+                    departmentData['home'].reports = departmentData['home'].reports.concat(folder.Reports);
                 }
             });
         }
 
-        // Helper function to create report folder structure
-        function createReportFolder(folderName, reports, iconClass) {
-            const folderId = folderName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        // Select department and update UI
+        function selectDepartment(department) {
+            currentDepartment = department;
             
-            const folderHtml = $(`
-                <div class="report-folder">
-                    <div class="folder-header" 
-                         tabindex="0" 
-                         role="button" 
-                         aria-expanded="false" 
-                         aria-controls="${folderId}-reports">
-                        <i class="fas fa-chevron-right folder-icon"></i>
-                        <span class="folder-name">${folderName}</span>
-                        <span class="folder-count">${reports.length} files</span>
+            // Update navigation
+            $('.nav-link').removeClass('active');
+            $(`.nav-link[data-department="${department}"]`).addClass('active');
+            
+            // Update KPI section
+            updateKPISection(department);
+            
+            // Update Dashboard section
+            updateDashboardSection(department);
+            
+            // Update Reports section
+            updateReportsSection(department);
+            
+            showNotification(`Switched to ${department.charAt(0).toUpperCase() + department.slice(1)} view`);
+        }
+
+        // Update KPI section
+        function updateKPISection(department) {
+            const selector = $('#kpi-report-selector');
+            const container = $('#kpi-viewer-container');
+            
+            // Clear current options
+            selector.empty().append('<option value="">Select a KPI Report...</option>');
+            
+            // Add department-specific KPI reports
+            const deptData = departmentData[department];
+            if (deptData && deptData.kpis.length > 0) {
+                deptData.kpis.forEach(report => {
+                    if (!report.Hidden) {
+                        selector.append(`<option value="${report.URL}">${report.Name}</option>`);
+                    }
+                });
+            }
+            
+            // Show loading message
+            container.html(`
+                <div class="kpi-loading">
+                    <i class="fas fa-chart-line"></i>
+                    ${deptData && deptData.kpis.length > 0 ? 
+                        'Select a KPI report from the dropdown above' : 
+                        'No KPI reports available for this department'}
+                </div>
+            `);
+        }
+
+        // Load KPI report in iframe
+        function loadKPIReport(reportUrl) {
+            const container = $('#kpi-viewer-container');
+            
+            container.html(`
+                <div class="kpi-loading">
+                    <i class="fas fa-spinner"></i>
+                    Loading report...
+                </div>
+            `);
+            
+            setTimeout(() => {
+                container.html(`<iframe class="kpi-viewer" src="${reportUrl}" title="KPI Report"></iframe>`);
+            }, 500);
+        }
+
+        // Update Dashboard section
+        function updateDashboardSection(department) {
+            const gridContainer = $('#dashboard-grid-container');
+            gridContainer.empty();
+            
+            const deptData = departmentData[department];
+            if (deptData && deptData.dashboards.length > 0) {
+                deptData.dashboards.forEach(dashboard => {
+                    if (!dashboard.Hidden) {
+                        const iconClass = getIconForReportType(dashboard.Type);
+                        const dashboardCard = $(`
+                            <div class="dashboard-folder" 
+                                 tabindex="0" 
+                                 role="button" 
+                                 aria-label="${dashboard.Name} Dashboard"
+                                 data-dashboard-url="${dashboard.URL}">
+                                <div class="dashboard-icon">
+                                    <i class="${iconClass}"></i>
+                                </div>
+                                <div class="dashboard-label">${dashboard.Name}</div>
+                                <div class="dashboard-count">${dashboard.Type}</div>
+                            </div>
+                        `);
+                        gridContainer.append(dashboardCard);
+                    }
+                });
+            } else {
+                gridContainer.html(`
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #7f8c8d;">
+                        <i class="fas fa-chart-bar" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>No dashboards available for this department</p>
                     </div>
-                    <div class="folder-content" id="${folderId}-reports">
-                        ${reports.map(report => `
+                `);
+            }
+        }
+
+        // Update Reports section
+        function updateReportsSection(department) {
+            const reportTree = $('.report-tree');
+            reportTree.empty();
+            
+            const deptData = departmentData[department];
+            if (deptData && deptData.reports.length > 0) {
+                deptData.reports.forEach(report => {
+                    if (!report.Hidden) {
+                        const reportItem = $(`
                             <div class="report-item" 
                                  tabindex="0" 
                                  role="button" 
                                  data-report-id="${report.Id}"
                                  data-report-url="${report.URL}"
                                  data-report-type="${report.Type}">
-                                <i class="${getReportIcon(report.Type)} report-icon"></i>
+                                <i class="${getIconForReportType(report.Type)} report-icon"></i>
                                 <span class="report-name">${report.Name}</span>
                             </div>
-                        `).join('')}
+                        `);
+                        reportTree.append(reportItem);
+                    }
+                });
+            } else {
+                reportTree.html(`
+                    <div style="text-align: center; padding: 2rem; color: #7f8c8d;">
+                        <i class="fas fa-file-alt" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>No reports available for this department</p>
                     </div>
-                </div>
-            `);
-            
-            return folderHtml;
+                `);
+            }
         }
 
-        // Helper function to generate KPI cards for a department
-        function generateKPICards(folder) {
-            const sampleKPIs = getSampleKPIsForDepartment(folder.Name);
-            return sampleKPIs.map(kpi => `
-                <div class="kpi-card" 
-                     tabindex="0" 
-                     role="button" 
-                     aria-label="${kpi.label}: ${kpi.value}"
-                     data-kpi-name="${kpi.label}">
-                    <div class="kpi-value">${kpi.value}</div>
-                    <div class="kpi-label">${kpi.label}</div>
-                </div>
-            `).join('');
-        }
-
-        // Helper function to get sample KPIs for each department
-        function getSampleKPIsForDepartment(departmentName) {
-            const kpiTemplates = {
-                'ED': [
-                    { value: '18m', label: 'Avg Wait Time' },
-                    { value: '87%', label: 'Bed Occupancy' },
-                    { value: '4.2h', label: 'Length of Stay' },
-                    { value: '92%', label: 'Patient Satisfaction' }
-                ],
-                'Executive': [
-                    { value: '$2.45M', label: 'Total Revenue' },
-                    { value: '52,319', label: 'Patient Count' },
-                    { value: '3.2', label: 'Avg Length of Stay' },
-                    { value: '5.8%', label: 'Readmission Rate' }
-                ],
-                'HVI': [
-                    { value: '94%', label: 'Procedure Success' },
-                    { value: '2.1h', label: 'Avg Procedure Time' },
-                    { value: '98%', label: 'Patient Satisfaction' },
-                    { value: '1.2%', label: 'Complication Rate' }
-                ],
-                'Lab': [
-                    { value: '2.5h', label: 'Avg Turnaround' },
-                    { value: '99.2%', label: 'Accuracy Rate' },
-                    { value: '1,250', label: 'Daily Tests' },
-                    { value: '4.8/5', label: 'Quality Rating' }
-                ],
-                'Nursing': [
-                    { value: '94%', label: 'Staff Productivity' },
-                    { value: '3.1', label: 'Patient Ratio' },
-                    { value: '96%', label: 'Care Quality' },
-                    { value: '2.8%', label: 'Turnover Rate' }
-                ],
-                'Oncology and Women\'s Services': [
-                    { value: '156', label: 'Active Patients' },
-                    { value: '89%', label: 'Treatment Success' },
-                    { value: '4.7/5', label: 'Patient Experience' },
-                    { value: '78%', label: '5-Year Survival' }
-                ],
-                'Quality': [
-                    { value: '0.8%', label: 'Infection Rate' },
-                    { value: '96', label: 'Safety Score' },
-                    { value: '98%', label: 'Compliance Rate' },
-                    { value: '4.8/5', label: 'Quality Rating' }
-                ],
-                'SEP Quality': [
-                    { value: '97%', label: 'Quality Score' },
-                    { value: '1.1%', label: 'Error Rate' },
-                    { value: '99%', label: 'Compliance' },
-                    { value: '4.9/5', label: 'Patient Rating' }
-                ]
-            };
-            
-            return kpiTemplates[departmentName] || [
-                { value: 'N/A', label: 'No Data' },
-                { value: 'N/A', label: 'No Data' },
-                { value: 'N/A', label: 'No Data' },
-                { value: 'N/A', label: 'No Data' }
-            ];
-        }
-
-        // Helper function to get appropriate icon for department
-        function getIconForDepartment(departmentName) {
-            const iconMap = {
-                'ED': 'fas fa-ambulance',
-                'Executive': 'fas fa-user-tie',
-                'HVI': 'fas fa-heartbeat',
-                'Lab': 'fas fa-flask',
-                'Nursing': 'fas fa-user-nurse',
-                'Oncology and Women\'s Services': 'fas fa-ribbon',
-                'Quality': 'fas fa-award',
-                'SEP Quality': 'fas fa-shield-alt',
-                'Finance': 'fas fa-dollar-sign',
-                'Information System': 'fas fa-server',
-                'Patient Experience': 'fas fa-user-heart',
-                'Z_Ortho': 'fas fa-bone'
-            };
-            
-            return iconMap[departmentName] || 'fas fa-chart-bar';
-        }
-
-        // Helper function to get appropriate icon for report type
-        function getReportIcon(reportType) {
+        // Helper function to get icon for report type
+        function getIconForReportType(reportType) {
             const iconMap = {
                 'PowerBIReport': 'fas fa-chart-line',
                 'Report': 'fas fa-file-alt',
                 'Folder': 'fas fa-folder'
             };
-            
             return iconMap[reportType] || 'fas fa-file';
         }
+
     </script>
 </body>
 </html>
